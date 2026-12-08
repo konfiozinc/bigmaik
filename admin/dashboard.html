@@ -16,6 +16,7 @@
   <meta property="og:image" content="https://konfiozinc.github.io/bigmaik/assets/img/og-big-maik.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <link rel="canonical" href="https://konfiozinc.github.io/bigmaik/admin/dashboard.html">
 
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -198,28 +199,29 @@
           </div>
 
           <p class="nota">
-            La <strong>vista previa es local</strong> (objectURL): no se guarda el archivo.
-            La subida real a Storage se conecta en <strong>BIG-005</strong>.
+            Las fotos se suben a <strong>Cloudinary</strong> y su dirección queda guardada en Firebase.
+            Si eliges un producto, la foto se publica en el menú al instante.
+            Límites del preset: <strong>PNG, JPG, WEBP o SVG · máximo 10 MB</strong>.
           </p>
 
           <form id="form-foto" class="tarjeta-panel">
             <div class="campo">
               <label for="foto-archivo">Archivo de imagen</label>
-              <input id="foto-archivo" type="file" accept="image/*">
+              <input id="foto-archivo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
             </div>
             <div class="campo">
-              <label for="foto-producto">Producto (opcional)</label>
+              <label for="foto-producto">Asignar al producto (opcional)</label>
               <select id="foto-producto"><option value="">Sin asignar</option></select>
             </div>
             <div class="modulo__cabecera" style="margin:0">
-              <button class="boton boton--principal" type="submit">Añadir fotografía</button>
+              <button class="boton boton--principal" type="submit">Subir fotografía</button>
             </div>
           </form>
 
           <div class="galeria" id="galeria-fotos"></div>
           <div class="vacio" id="vacio-fotos">
             <strong>Todavía no hay fotografías</strong>
-            Selecciona una imagen para ver la vista previa y guardarla en la lista.
+            Elige una imagen y súbela: quedará en Cloudinary y podrás asignarla a un producto.
           </div>
         </section>
 

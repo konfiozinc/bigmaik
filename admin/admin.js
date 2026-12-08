@@ -1,7 +1,8 @@
-/* BIG MAIK · panel de administración — capa de presentación (BIG-005, fase 2)
+/* BIG MAIK · panel de administración — capa de presentación (BIG-006)
  *
  * Aquí SOLO se pinta y se escuchan clics. La persistencia vive en `db.js`,
- * que desde BIG-005 habla con Firebase RTDB y con Firebase Auth.
+ * que habla con Firebase RTDB y Firebase Auth, y las fotos viven en
+ * Cloudinary (`cloudinary.js`, preset unsigned `menu-digital`).
  *
  * EL ACCESO SIMULADO YA NO EXISTE: no queda ningún atajo, ni `sessionStorage`,
  * ni correo «que valga». Para entrar hacen falta una cuenta real de Firebase
@@ -12,6 +13,7 @@
  */
 
 import * as db from './db.js';
+import { subirFoto, revisarArchivo, kb, MAX_BYTES } from './cloudinary.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -553,15 +555,18 @@ function pintarFotografias() {
 
     const marco = document.createElement('div');
     marco.className = 'foto__marco';
-    const url = previsualizaciones.get(foto.id);
+    /* Si la foto está en Cloudinary se muestra la URL real; la copia en memoria
+       solo sirve para verla al instante después de subirla. */
+    const url = foto.urlOptimizada || foto.url || previsualizaciones.get(foto.id);
     if (url) {
       const img = document.createElement('img');
       img.src = url; img.alt = foto.nombre || 'Fotografía';
+      img.loading = 'lazy';
       marco.appendChild(img);
     } else {
       const sin = document.createElement('span');
       sin.className = 'foto__sin';
-      sin.textContent = 'Sin vista previa (archivo local)';
+      sin.textContent = 'Sin imagen';
       marco.appendChild(sin);
     }
     card.appendChild(marco);
@@ -584,15 +589,26 @@ function pintarFotografias() {
     reemplazar.textContent = 'Reemplazar';
     const input = document.createElement('input');
     input.type = 'file'; input.accept = 'image/*'; input.hidden = true;
-    input.addEventListener('change', () => {
+    input.addEventListener('change', async () => {
       const archivo = input.files && input.files[0];
       if (!archivo) return;
-      const previa = previsualizaciones.get(foto.id);
-      if (previa) URL.revokeObjectURL(previa);
-      previsualizaciones.set(foto.id, URL.createObjectURL(archivo));
-      db.actualizar('fotografias', foto.id, { nombre: archivo.name, tamano: archivo.size });
-      recargar(); pintarFotografias();
-      avisar('Vista previa reemplazada (la subida real llega con Cloudinary).');
+      const problema = revisarArchivo(archivo);
+      if (problema) { avisar(problema); input.value = ''; return; }
+      avisar('Reemplazando ' + archivo.name + '…');
+      const subida = await subirFoto(archivo, { carpeta: 'bigmaik/productos' });
+      if (!subida.ok) { avisar(subida.mensaje); input.value = ''; return; }
+      db.actualizar('fotografias', foto.id, {
+        nombre: archivo.name, tamano: subida.bytes, tipo: archivo.type,
+        subida: true, url: subida.url, urlOptimizada: subida.urlOptimizada,
+        publicId: subida.publicId, formato: subida.formato, ancho: subida.ancho, alto: subida.alto
+      });
+      /* Si la foto estaba asignada a un producto, el producto apunta a la nueva. */
+      if (foto.productoId) db.actualizar('productos', foto.productoId, { imagen: subida.urlOptimizada, imagenOriginal: subida.url });
+      const vieja = previsualizaciones.get(foto.id);
+      if (vieja) URL.revokeObjectURL(vieja);
+      previsualizaciones.set(foto.id, subida.urlOptimizada || subida.url);
+      recargar(); pintarFotografias(); pintarProductos();
+      avisar('Foto reemplazada en Cloudinary (' + kb(subida.bytes) + ').');
     });
     reemplazar.appendChild(input);
     acciones.appendChild(reemplazar);
@@ -608,15 +624,66 @@ function anadirFoto(evento) {
   const input = $('#foto-archivo');
   const archivo = input && input.files && input.files[0];
   if (!archivo) { avisar('Selecciona una imagen primero.'); return; }
-  if (!/^image\//.test(archivo.type)) { avisar('El archivo debe ser una imagen.'); return; }
+
+  /* Límites reales del preset (medidos): 10 MB y PNG/JPG/WEBP/SVG. */
+  const problema = revisarArchivo(archivo);
+  if (problema) { avisar(problema); return; }
 
   const productoId = (($('#foto-producto') || {}).value || '') || null;
-  const nueva = db.alta('fotografias', { nombre: archivo.name, tamano: archivo.size, tipo: archivo.type, productoId, subida: false });
-  if (!nueva) { avisar('No se pudo guardar en este equipo.'); return; }
-  previsualizaciones.set(nueva.id, URL.createObjectURL(archivo));
+  subirYGuardarFoto(archivo, productoId, input);
+}
+
+/** Sube la imagen a Cloudinary y, si la nube la acepta, guarda la URL en RTDB. */
+async function subirYGuardarFoto(archivo, productoId, input) {
+  const boton = $('#form-foto button[type="submit"]');
+  if (boton) boton.disabled = true;
+  avisar('Subiendo ' + archivo.name + ' (' + kb(archivo.size) + ')…');
+
+  const subida = await subirFoto(archivo, {
+    carpeta: 'bigmaik/productos',
+    onProgreso: (pct) => avisar('Subiendo ' + archivo.name + '… ' + pct + '%')
+  });
+
+  if (boton) boton.disabled = false;
+
+  if (!subida.ok) { avisar(subida.mensaje); return; }
+
+  /* La foto queda registrada con su URL real: se acabó la vista previa local. */
+  const nueva = db.alta('fotografias', {
+    nombre: archivo.name,
+    tamano: archivo.size,
+    tipo: archivo.type,
+    productoId: productoId,
+    subida: true,
+    url: subida.url,
+    urlOptimizada: subida.urlOptimizada,
+    publicId: subida.publicId,
+    formato: subida.formato,
+    ancho: subida.ancho,
+    alto: subida.alto
+  });
+
+  if (!nueva) { avisar('La foto se subió a Cloudinary pero no se pudo registrar en la base.'); return; }
+
+  /* Si se eligió un producto, su campo `imagen` pasa a ser esta URL. */
+  let asignada = false;
+  if (productoId && (DATOS.productos || []).some(p => p.id === productoId)) {
+    asignada = !!db.actualizar('productos', productoId, {
+      imagen: subida.urlOptimizada,
+      imagenOriginal: subida.url
+    });
+  }
+
+  /* Copia en memoria para que la galería se vea al instante. */
+  previsualizaciones.set(nueva.id, subida.urlOptimizada || subida.url);
   if (input) input.value = '';
   recargar(); pintarFotografias(); pintarDashboard();
-  avisar('Fotografía añadida (vista previa local).');
+  if (asignada) pintarProductos();
+
+  const medida = (subida.ancho && subida.alto ? subida.ancho + '×' + subida.alto + ' · ' : '') + kb(subida.bytes);
+  avisar(asignada
+    ? 'Foto subida (' + medida + ') y asignada al producto.'
+    : 'Foto subida (' + medida + '). Elígela en un producto para publicarla.');
 }
 
 function eliminarFoto(id) {
