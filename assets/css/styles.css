@@ -617,3 +617,60 @@ button, input, fieldset { font: inherit; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .tarjeta:hover { transform: none !important; }
 }
+
+/* ══ Respaldo sin JavaScript (bloque <noscript> del catálogo) ══════════
+   Solo se ve si el navegador no ejecuta JavaScript. Muestra categorías,
+   productos, precios y contacto. Lo regenera herramientas/respaldo-sin-js.mjs */
+.respaldo {
+  margin: 4px 0 20px;
+  padding: 18px;
+  background: var(--carbon-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.respaldo__aviso {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: var(--texto);
+  background: rgba(249, 115, 22, .12);
+  border-left: 3px solid var(--naranja);
+  border-radius: 8px;
+}
+.respaldo__contacto {
+  margin: 0 0 6px;
+  font-size: .95rem;
+  color: var(--texto);
+  line-height: 1.5;
+}
+.respaldo__contacto a { color: var(--dorado); font-weight: 700; }
+.respaldo__fecha {
+  margin: 0 0 18px;
+  font-size: .78rem;
+  color: var(--texto-suave);
+}
+.respaldo__grupo { margin-bottom: 18px; }
+.respaldo__grupo h3 {
+  margin: 0 0 8px;
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  letter-spacing: .5px;
+  color: var(--dorado);
+}
+.respaldo__grupo ul { margin: 0; padding: 0; list-style: none; }
+.respaldo__grupo li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--borde);
+  font-size: .95rem;
+}
+.respaldo__grupo li:last-child { border-bottom: 0; }
+.respaldo__nombre { color: var(--texto); font-weight: 600; }
+.respaldo__precio { color: var(--dorado); font-weight: 700; white-space: nowrap; }
+.respaldo__precio s { color: var(--texto-suave); font-weight: 400; margin-left: 6px; }
+.respaldo__nota { flex-basis: 100%; font-size: .82rem; color: var(--texto-suave); }

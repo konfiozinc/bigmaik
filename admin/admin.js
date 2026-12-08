@@ -80,7 +80,7 @@ const MODULOS = {
   productos: ['Productos', 'Crear, editar, ocultar y borrar productos'],
   categorias: ['Categorías', 'Nombre y orden de las categorías del menú'],
   pedidos: ['Pedidos', 'Pedidos recibidos y sus estados'],
-  fotografias: ['Fotografías', 'Imágenes del menú (vista previa local)'],
+  fotografias: ['Fotografías', 'Subir fotos de los productos a Cloudinary'],
   promociones: ['Promociones', 'Descuentos por porcentaje o valor fijo'],
   horarios: ['Horarios', 'Apertura y cierre de cada día'],
   domicilios: ['Domicilios', 'Modalidades, tarifa y pedido mínimo'],
