@@ -9,8 +9,12 @@
  *
  * ⚠ SOBRE ESTAS CLAVES: la `apiKey` de una app web de Firebase es pública por
  * diseño (viaja en el navegador de cada visitante). NO es un secreto: lo que
- * protege los datos son las REGLAS de la Realtime Database, que hoy están en
- * modo bloqueado (lectura anónima → HTTP 401, medido).
+ * protege los datos son las REGLAS de la Realtime Database. Estado real
+ * (BIG-005, fase 2, 6-dic-2026): las reglas ya están desplegadas y permiten
+ * leer SOLO `bigmaik/publico/{productos,categorias,configuracion,horarios}`;
+ * el resto (`privado`, `pedidos`, `usuarios`) exige la credencial `admin`.
+ * Medido: lectura anónima de un nodo público → 200; escritura anónima y
+ * lectura anónima de un nodo privado → 401 (6/6 casos).
  * Lo que NUNCA debe entrar en este repositorio es la cuenta de servicio
  * (`serviceAccount.json`), que sí es un secreto: vive fuera del repo.
  *
@@ -28,7 +32,9 @@ export const FIREBASE_CONFIG = {
   appId: '1:873774532616:web:ad92a89c3d55f06a0f29bd'
 };
 
-/* true = hay proyecto real. OJO: en la fase 1 SOLO está configurado; el panel
-   sigue con el acceso simulado y `db.js` sigue en localStorage, porque la
-   conexión de la lógica es la FASE 2 (pendiente de autorización). */
+/* true = hay proyecto real y el MENÚ PÚBLICO ya lo usa: `app.js` lee los tres
+   nodos públicos de RTDB y solo cae a `data-seed.js` si la base está vacía o
+   la conexión falla. El PANEL sigue pendiente: `admin/db.js` aún no se ha
+   reescrito a RTDB ni el acceso es real, porque Authentication no está
+   habilitado en el proyecto (bloqueo reportado al director). */
 export const CONFIGURADO = true;

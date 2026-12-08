@@ -6,6 +6,7 @@
  */
 
 import { PRODUCTOS, CATEGORIAS, CONFIGURACION } from './data-seed.js';
+import { FIREBASE_CONFIG, CONFIGURADO } from './firebase-config.js';
 import * as carrito from './carrito.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -405,17 +406,71 @@ function abrirPanel(abrir) {
 }
 
 /* ── Arranque ────────────────────────────────────────────────────────── */
-function cargaProductos() {
-  estado.productos = (PRODUCTOS || []).filter(p => p && p.disponible !== false && p.borrador !== true);
+
+/* Lee el catálogo publicado en RTDB (`bigmaik/publico`). Devuelve null si no
+   hay configuración, si la base está vacía o si falla la conexión: en ese caso
+   el menú usa la semilla local. Las reglas solo permiten LEER aquí. */
+async function leerRTDB() {
+  if (!CONFIGURADO || !FIREBASE_CONFIG.databaseURL) return null;
+  try {
+    const [{ initializeApp }, rtdb] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.13.2/firebase-database.js')
+    ]);
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = rtdb.getDatabase(app);
+    /* Se leen los TRES nodos permitidos por separado: las reglas dan lectura
+       pública a cada hijo de `publico`, pero NO al nodo padre (leer
+       `bigmaik/publico` entero se deniega por diseño: mínimo privilegio). */
+    const [pSnap, cSnap, cfgSnap] = await Promise.all([
+      rtdb.get(rtdb.ref(db, 'bigmaik/publico/productos')),
+      rtdb.get(rtdb.ref(db, 'bigmaik/publico/categorias')),
+      rtdb.get(rtdb.ref(db, 'bigmaik/publico/configuracion'))
+    ]);
+    if (!pSnap.exists()) return null;
+    const productos = Object.values(pSnap.val() || {});
+    if (!productos.length) return null;
+    return {
+      productos,
+      categorias: cSnap.exists() ? Object.values(cSnap.val()) : [],
+      configuracion: cfgSnap.exists() ? cfgSnap.val() : null
+    };
+  } catch (e) {
+    console.info('[BIG MAIK] RTDB no disponible, se usa la semilla:', (e && e.message) || e);
+    return null;
+  }
+}
+
+async function cargaProductos() {
+  const remoto = await leerRTDB();
+  const productos = remoto ? remoto.productos : PRODUCTOS;
+  const categorias = remoto ? remoto.categorias : CATEGORIAS;
+
+  if (remoto && remoto.configuracion) {
+    Object.assign(CONFIGURACION, {
+      nombre: remoto.configuracion.nombre || CONFIGURACION.nombre,
+      whatsapp: remoto.configuracion.whatsapp || CONFIGURACION.whatsapp,
+      direccion: remoto.configuracion.direccion || CONFIGURACION.direccion,
+      logo: remoto.configuracion.logo || CONFIGURACION.logo
+    });
+  }
+
+  estado.origen = remoto ? 'rtdb' : 'semilla';
+  estado.productos = (productos || []).filter(p => p && p.disponible !== false && p.borrador !== true);
+
   const derivadas = [];
   const vistas = new Set();
   estado.productos.forEach(p => {
     if (!p.categoria || vistas.has(p.categoria)) return;
     vistas.add(p.categoria);
-    const definida = (CATEGORIAS || []).find(c => c.id === p.categoria);
+    const definida = (categorias || []).find(c => c.id === p.categoria);
     derivadas.push({ id: p.categoria, nombre: definida ? definida.nombre : p.categoria });
   });
-  estado.categorias = (CATEGORIAS && CATEGORIAS.length ? CATEGORIAS : derivadas);
+  estado.categorias = (categorias && categorias.length ? categorias : derivadas)
+    .slice()
+    .sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0));
+
+  document.documentElement.dataset.origen = estado.origen;
 }
 
 function enganchar() {
@@ -497,9 +552,10 @@ function enganchar() {
   }
 }
 
-function iniciar() {
+async function iniciar() {
   pintarContacto();
-  cargaProductos();
+  await cargaProductos();
+  pintarContacto();   /* la configuración de RTDB puede cambiar nombre, logo o dirección */
   pintarFiltros();
   pintarRejilla();
   pintarCamposCliente();
