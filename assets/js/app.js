@@ -428,17 +428,35 @@ async function leerRTDB() {
       rtdb.get(rtdb.ref(db, 'bigmaik/publico/configuracion'))
     ]);
     if (!pSnap.exists()) return null;
-    const productos = Object.values(pSnap.val() || {});
+    /* RTDB guarda cada lista como un objeto {clave: valor} y la CLAVE es el
+       identificador del producto o de la categoría. Hay que conservarla:
+       con Object.values() el id se pierde y, sin id, el filtro por categoría
+       no encuentra nada y el carrito mete todos los productos en la MISMA
+       línea (String(undefined) → "undefined"). BIG-008. */
+    const productos = aLista(pSnap);
     if (!productos.length) return null;
     return {
       productos,
-      categorias: cSnap.exists() ? Object.values(cSnap.val()) : [],
+      categorias: cSnap.exists() ? aLista(cSnap) : [],
       configuracion: cfgSnap.exists() ? cfgSnap.val() : null
     };
   } catch (e) {
     console.info('[BIG MAIK] RTDB no disponible, se usa la semilla:', (e && e.message) || e);
     return null;
   }
+}
+
+/** Convierte un nodo-lista de RTDB en array conservando la clave como `id`. */
+function aLista(snap) {
+  const valor = (snap && typeof snap.val === 'function') ? (snap.val() || {}) : (snap || {});
+  if (Array.isArray(valor)) return valor.filter(Boolean).map((x, i) => Object.assign({ id: String(x && x.id ? x.id : i) }, x));
+  return Object.keys(valor).map(clave => {
+    const dato = valor[clave];
+    const item = (dato && typeof dato === 'object') ? Object.assign({}, dato) : { valor: dato };
+    /* La clave del nodo manda: es el id real del producto o la categoría. */
+    item.id = clave;
+    return item;
+  });
 }
 
 async function cargaProductos() {

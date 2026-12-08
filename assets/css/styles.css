@@ -199,13 +199,18 @@ button, input, fieldset { font: inherit; }
   min-height: 50px;
   padding: 0 16px 0 44px;
   border-radius: 999px;
-  border: 1.5px solid rgba(249, 115, 22, .38);
-  background: rgba(20, 20, 20, .82);
+  /* BIG-008: el borde se perdía en el fondo oscuro. Ahora es de 2 px, naranja
+     al 80 % y con fondo opaco, para que el campo se vea a la primera. */
+  border: 2px solid rgba(249, 115, 22, .80);
+  background: #1c1c1c;
   color: var(--texto);
   font-size: 1rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: border-color .15s, box-shadow .15s;
 }
-.buscador input::placeholder { color: #8f8a86; }
-.buscador input:focus { border-color: var(--naranja); outline: none; box-shadow: 0 0 0 4px rgba(249, 115, 22, .16); }
+.buscador input::placeholder { color: #a9a39d; }
+.buscador input:hover { border-color: var(--naranja); }
+.buscador input:focus { border-color: var(--dorado); outline: none; box-shadow: 0 0 0 4px rgba(249, 115, 22, .22), 0 3px 12px rgba(0, 0, 0, .45); }
 
 /* ── Filtros con degradado de aviso ───────────────────────────────────── */
 .filtros-envoltura { position: relative; }
@@ -606,6 +611,27 @@ button, input, fieldset { font: inherit; }
 .pie__nota { max-width: 46ch; margin: 0 auto 12px; font-size: .8rem; }
 .pie__credito { margin: 14px 0 0; font-size: .76rem; color: #7f7a76; }
 .pie__credito strong { color: var(--naranja); }
+
+/* BIG-008 · crédito de la agencia como enlace real (discreto, pero se nota) */
+.pie__credito-enlace {
+  color: var(--naranja);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(249, 115, 22, .45);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  border-radius: 4px;
+  transition: color .15s, text-decoration-color .15s;
+}
+.pie__credito-enlace:hover,
+.pie__credito-enlace:focus-visible {
+  color: var(--dorado);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  outline: none;
+}
+.pie__credito-enlace:focus-visible { box-shadow: 0 0 0 3px rgba(255, 193, 7, .35); }
+.pie__credito-flecha { display: inline-block; margin-left: 2px; font-weight: 400; opacity: .85; }
 
 @media (min-width: 640px) {
   .cabecera__wa-texto { display: inline; }
