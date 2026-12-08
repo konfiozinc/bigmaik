@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101010">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebaseio.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://api.cloudinary.com; img-src 'self' data: blob: https://res.cloudinary.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="Panel privado de BIG MAIK: productos, categorías, horarios, promociones y pedidos del menú digital.">
   <title>BIG MAIK · Panel</title>
@@ -159,7 +160,7 @@
               <tbody id="cuerpo-categorias"></tbody>
             </table>
           </div>
-          <div class="modulo__cabecera" style="margin-top:16px">
+          <div class="modulo__cabecera u-esp-16">
             <button class="boton boton--principal" id="guardar-categorias" type="button">Guardar cambios</button>
             <span class="cuenta" id="estado-categorias"></span>
           </div>
@@ -213,7 +214,7 @@
               <label for="foto-producto">Asignar al producto (opcional)</label>
               <select id="foto-producto"><option value="">Sin asignar</option></select>
             </div>
-            <div class="modulo__cabecera" style="margin:0">
+            <div class="modulo__cabecera u-sin-margen">
               <button class="boton boton--principal" type="submit">Subir fotografía</button>
             </div>
           </form>
@@ -268,13 +269,13 @@
 
             <p class="error" id="promo-error" role="alert"></p>
 
-            <div class="modulo__cabecera" style="margin:8px 0 0">
+            <div class="modulo__cabecera u-esp-8">
               <button class="boton boton--principal" type="submit" id="promo-guardar">Guardar promoción</button>
               <button class="boton boton--fantasma" type="button" id="promo-cancelar" hidden>Cancelar edición</button>
             </div>
           </form>
 
-          <div class="tabla-envoltura" style="margin-top:14px">
+          <div class="tabla-envoltura u-esp-14">
             <table>
               <caption>Promociones creadas</caption>
               <thead><tr><th>Nombre</th><th>Descuento</th><th>Compra mínima</th><th>Vigencia</th><th>Estado</th><th>Acciones</th></tr></thead>
@@ -301,12 +302,12 @@
             </table>
           </div>
 
-          <div class="tarjeta-panel" style="margin-top:14px">
+          <div class="tarjeta-panel u-esp-14">
             <div class="check">
               <input id="horario-cierre-temporal" type="checkbox">
               <label for="horario-cierre-temporal">Cierre temporal (el local no acepta pedidos)</label>
             </div>
-            <div class="modulo__cabecera" style="margin:10px 0 0">
+            <div class="modulo__cabecera u-esp-10">
               <button class="boton boton--principal" id="guardar-horarios" type="button">Guardar horarios</button>
               <span class="cuenta" id="estado-horarios"></span>
             </div>
@@ -327,7 +328,7 @@
               <label for="domicilio-recogida">Se permite recogida en el local</label>
             </div>
 
-            <div class="dos-columnas" style="margin-top:12px">
+            <div class="dos-columnas u-esp-12">
               <div class="campo">
                 <label for="domicilio-tarifa">Tarifa de envío (COP)</label>
                 <input id="domicilio-tarifa" type="number" min="0" step="100" placeholder="1500">
@@ -345,7 +346,7 @@
 
             <p class="error" id="domicilio-error" role="alert"></p>
 
-            <div class="modulo__cabecera" style="margin:8px 0 0">
+            <div class="modulo__cabecera u-esp-8">
               <button class="boton boton--principal" type="submit">Guardar domicilios</button>
               <span class="cuenta" id="estado-domicilios"></span>
             </div>
@@ -389,7 +390,7 @@
               <button class="boton boton--mini boton--fantasma" type="button" id="apariencia-logo-quitar">Quitar logo nuevo</button>
             </div>
 
-            <div class="dos-columnas" style="margin-top:12px">
+            <div class="dos-columnas u-esp-12">
               <div class="campo">
                 <label for="apariencia-primario">Color primario</label>
                 <input id="apariencia-primario" type="color" value="#D71920">
@@ -402,7 +403,7 @@
 
             <p class="error" id="apariencia-error" role="alert"></p>
 
-            <div class="modulo__cabecera" style="margin:8px 0 0">
+            <div class="modulo__cabecera u-esp-8">
               <button class="boton boton--principal" type="submit">Guardar apariencia</button>
               <span class="cuenta" id="estado-apariencia"></span>
             </div>
@@ -426,7 +427,7 @@
               <label for="config-direccion">Dirección</label>
               <input id="config-direccion" type="text" maxlength="120">
             </div>
-            <div class="modulo__cabecera" style="margin:6px 0 0">
+            <div class="modulo__cabecera u-esp-6">
               <button class="boton boton--principal" type="submit">Guardar configuración</button>
               <button class="boton" type="button" id="exportar-catalogo">Exportar catálogo (JSON)</button>
               <button class="boton boton--rojo" type="button" id="restaurar-catalogo">Restaurar catálogo original</button>
@@ -487,7 +488,7 @@
             <input id="producto-publicar" type="checkbox">
             <label for="producto-publicar">Publicar en menú</label>
           </div>
-          <div class="check" style="margin-top:8px">
+          <div class="check u-esp-8">
             <input id="producto-destacado" type="checkbox">
             <label for="producto-destacado">Destacado (para la portada)</label>
           </div>
@@ -505,13 +506,13 @@
 
   <!-- Modal de doble confirmación para restaurar -->
   <div class="modal" id="modal-restaurar" role="dialog" aria-modal="true" aria-labelledby="restaurar-titulo" hidden>
-    <div class="modal__caja" style="max-width:460px">
+    <div class="modal__caja u-ancho-460">
       <div class="modal__cabecera">
         <h2 id="restaurar-titulo">Restaurar catálogo</h2>
         <button class="boton boton--mini" id="cerrar-restaurar" type="button" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal__cuerpo">
-        <p class="aviso-domicilio" style="margin:0 0 12px">
+        <p class="aviso-domicilio u-mb-12">
           Se reemplazará <strong>todo el catálogo publicado en Firebase</strong> (productos, categorías, promociones,
           horarios, domicilios, reseñas y apariencia) y se volverá a los 31 productos originales. Esta acción no se puede deshacer.
         </p>

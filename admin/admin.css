@@ -514,3 +514,17 @@ input[type="file"]::file-selector-button {
 @media (min-width: 1200px) {
   .metricas { grid-template-columns: repeat(6, 1fr); }
 }
+
+/* ══ Utilidades (BIG-011) ══════════════════════════════════════════════
+   Sustituyen a los antiguos estilos en línea del panel: con la CSP activa,
+   `style="..."` en el HTML se bloquea y la página pierde el formato. */
+.u-esp-6 { margin: 6px 0 0; }
+.u-esp-8 { margin: 8px 0 0; }
+.u-esp-10 { margin: 10px 0 0; }
+.u-esp-12 { margin-top: 12px; }
+.u-esp-14 { margin-top: 14px; }
+.u-esp-16 { margin-top: 16px; }
+.u-sin-margen { margin: 0; }
+.u-ancho-460 { max-width: 460px; }
+.u-mb-12 { margin: 0 0 12px; }
+.u-borde-solido { border-style: solid; }
