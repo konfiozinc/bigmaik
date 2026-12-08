@@ -379,7 +379,7 @@
             </div>
 
             <div class="campo">
-              <label for="apariencia-logo">Logo (simulado: vista previa local)</label>
+              <label for="apariencia-logo">Logo (vista previa local; la subida llega con Cloudinary)</label>
               <input id="apariencia-logo" type="file" accept="image/*">
             </div>
             <div class="vista-logo">
@@ -429,7 +429,7 @@
               <button class="boton" type="button" id="exportar-catalogo">Exportar catálogo (JSON)</button>
               <button class="boton boton--rojo" type="button" id="restaurar-catalogo">Restaurar catálogo original</button>
             </div>
-            <p class="nota">Los cambios se guardan en este equipo (localStorage). En BIG-005 pasarán a Firebase.</p>
+            <p class="nota">Los cambios se guardan en Firebase (Realtime Database) y el menú público los lee de ahí.</p>
           </form>
         </section>
 
