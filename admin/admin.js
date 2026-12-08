@@ -1,7 +1,11 @@
-/* BIG MAIK · panel de administración — capa de presentación (BIG-004.1)
+/* BIG MAIK · panel de administración — capa de presentación (BIG-005, fase 2)
  *
- * Aquí SOLO se pinta y se escuchan clics. La persistencia vive en `db.js`
- * (que en BIG-005 pasará a hablar con Firebase RTDB sin tocar este archivo).
+ * Aquí SOLO se pinta y se escuchan clics. La persistencia vive en `db.js`,
+ * que desde BIG-005 habla con Firebase RTDB y con Firebase Auth.
+ *
+ * EL ACCESO SIMULADO YA NO EXISTE: no queda ningún atajo, ni `sessionStorage`,
+ * ni correo «que valga». Para entrar hacen falta una cuenta real de Firebase
+ * Auth y la credencial `admin: true` en su token.
  *
  * 11 módulos: Dashboard · Productos · Categorías · Pedidos · Fotografías ·
  * Promociones · Horarios · Domicilios · Reseñas · Apariencia · Configuración.
@@ -11,8 +15,6 @@ import * as db from './db.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
-
-const CLAVE_SESION = 'bigmaik_admin_sesion';
 
 const dinero = (valor) => {
   const n = Number(valor);
@@ -35,37 +37,39 @@ const recargar = () => { DATOS = db.leer(); return DATOS; };
 /* Previsualizaciones de fotos y del logo: viven en memoria (objectURL). */
 const previsualizaciones = new Map();
 
-/* ── Acceso ──────────────────────────────────────────────────────────── */
+/* ── Acceso real (Firebase Auth + credencial admin) ──────────────────── */
 function iniciarAcceso() {
   const form = $('#form-acceso');
   if (!form) return;
-  form.addEventListener('submit', (e) => {
+  const error = $('#acceso-error');
+  const boton = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const correo = (($('#acceso-email') || {}).value || '').trim();
-    const error = $('#acceso-error');
-    if (!correo) {
-      if (error) error.textContent = 'Escribe un correo (cualquiera vale en esta fase).';
+    const clave = (($('#acceso-clave') || {}).value || '');
+
+    if (error) error.textContent = '';
+    if (!correo || !clave) {
+      if (error) error.textContent = 'Escribe tu correo y tu contraseña.';
       return;
     }
-    try {
-      sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ email: correo, ts: Date.now(), simulado: true }));
-    } catch (e2) { }
+
+    if (boton) { boton.disabled = true; boton.textContent = 'Comprobando…'; }
+    const resultado = await db.entrar(correo, clave);
+    if (boton) { boton.disabled = false; boton.textContent = 'Entrar'; }
+
+    if (!resultado.ok) {
+      if (error) error.textContent = resultado.mensaje || 'No se pudo entrar.';
+      return;
+    }
     window.location.href = 'dashboard.html';
   });
 }
 
-function sesionActiva() {
-  try {
-    const crudo = sessionStorage.getItem(CLAVE_SESION);
-    if (!crudo) return null;
-    const s = JSON.parse(crudo);
-    return s && s.simulado === true ? s : null;
-  } catch (e) { return null; }
-}
-
 function cerrarSesion() {
-  try { sessionStorage.removeItem(CLAVE_SESION); } catch (e) { }
-  window.location.href = 'index.html';
+  db.salir().then(() => { window.location.replace('index.html'); })
+            .catch(() => { window.location.replace('index.html'); });
 }
 
 /* ── Navegación ──────────────────────────────────────────────────────── */
@@ -588,7 +592,7 @@ function pintarFotografias() {
       previsualizaciones.set(foto.id, URL.createObjectURL(archivo));
       db.actualizar('fotografias', foto.id, { nombre: archivo.name, tamano: archivo.size });
       recargar(); pintarFotografias();
-      avisar('Vista previa reemplazada (se subirá en BIG-005).');
+      avisar('Vista previa reemplazada (la subida real llega con Cloudinary).');
     });
     reemplazar.appendChild(input);
     acciones.appendChild(reemplazar);
@@ -1008,11 +1012,21 @@ function confirmarRestaurar() {
 }
 
 /* ── Arranque del panel ──────────────────────────────────────────────── */
-function iniciarPanel() {
-  if (!sesionActiva()) { window.location.replace('index.html'); return; }
+async function iniciarPanel() {
+  /* Sin sesión real y sin la credencial admin no se pinta nada. */
+  const sesion = await db.sesionActual();
+  if (!sesion.ok) { window.location.replace('index.html'); return; }
+  const quien = db.usuarioActual();
+  if (quien && $('#sesion-correo')) $('#sesion-correo').textContent = quien.correo || '';
+
   recargar();
 
-  if (!db.hayLocal()) avisar('Este navegador no permite guardar: los cambios se perderán al recargar.');
+  if (!db.hayLocal()) avisar('Sin conexión con Firebase: los cambios no se guardarán.');
+
+  /* Si la base rechaza una escritura, el dueño se entera en pantalla. */
+  document.addEventListener('bigmaik:error-guardado', (e) => {
+    avisar('No se guardó: ' + ((e.detail && e.detail.mensaje) || 'la base rechazó la operación.'));
+  });
 
   $$('.menu-lateral [data-ir]').forEach(b => b.addEventListener('click', () => ir(b.dataset.ir)));
 
@@ -1070,7 +1084,7 @@ function iniciarPanel() {
       DATOS.apariencia = Object.assign({}, DATOS.apariencia, { logo: archivo.name });
       db.guardar(DATOS);
       recargar(); pintarVistaPreviaLogo();
-      avisar('Logo cargado en vista previa (se subirá en BIG-005).');
+      avisar('Logo cargado en vista previa (la subida real llega con Cloudinary).');
     });
   }
   if ($('#apariencia-logo-quitar')) {
@@ -1110,4 +1124,9 @@ function iniciarPanel() {
 }
 
 if ($('#form-acceso')) iniciarAcceso();
-if ($('#modulo-dashboard')) iniciarPanel();
+if ($('#modulo-dashboard')) {
+  iniciarPanel().catch((e) => {
+    console.error('[Big Maik] el panel no pudo arrancar', e);
+    window.location.replace('index.html');
+  });
+}
