@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101010">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebaseio.com; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com; img-src 'self' data: https://res.cloudinary.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'">
   <meta name="description" content="Menú digital de BIG MAIK: hamburguesas, mandinetas, parrilla y bebidas. Pide por WhatsApp.">
   <title>BIG MAIK · Menú</title>
 
@@ -18,6 +19,33 @@
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://konfiozinc.github.io/bigmaik/">
   <link rel="canonical" href="https://konfiozinc.github.io/bigmaik/">
+
+  <!-- BIG-011 · datos estructurados (schema.org/Restaurant).
+       Solo datos reales: dirección y WhatsApp salen de la configuración del
+       menú. Los HORARIOS no se incluyen porque el cliente no los ha
+       confirmado todavía; cuando los confirme, se añade
+       openingHoursSpecification con esos mismos valores. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "BIG MAIK",
+    "url": "https://konfiozinc.github.io/bigmaik/",
+    "image": "https://konfiozinc.github.io/bigmaik/assets/img/og-big-maik.jpg",
+    "telephone": "+573022382875",
+    "servesCuisine": "Parrilla, hamburguesas, mandinetas, arepas y bebidas",
+    "hasMenu": {
+      "@type": "Menu",
+      "url": "https://konfiozinc.github.io/bigmaik/"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carrera 73 #20F-38, Zona Rosa, París",
+      "addressLocality": "Bello",
+      "addressCountry": "CO"
+    }
+  }
+  </script>
 
   <!-- Favicons: SVG + PNG 32/64 + apple-touch (logo oficial, sin redibujar) -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -168,7 +196,7 @@
   <p class="aviso aviso--flotante" id="aviso" role="status" aria-live="polite"></p>
 
   <button class="carrito-fab" id="carrito-fab" type="button" hidden
-          aria-controls="panel" aria-expanded="false">
+          aria-controls="panel" aria-expanded="false" aria-label="Ver pedido: 0 productos">
     <span class="carrito-fab__texto">Ver pedido</span>
     <span class="carrito-fab__cuenta" id="cuenta">0</span>
   </button>
