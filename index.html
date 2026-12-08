@@ -50,26 +50,41 @@
   <section class="portada">
     <div class="portada__brasa" aria-hidden="true"></div>
 
-    <picture>
-      <source srcset="assets/img/logo-big-maik.webp" type="image/webp">
-      <img class="portada__logo" src="assets/img/logo-big-maik.png" alt="Logo de BIG MAIK"
-           width="150" height="150" decoding="async">
-    </picture>
+    <div class="portada__in">
+      <div class="portada__marca">
+        <picture>
+          <source srcset="assets/img/logo-big-maik.webp" type="image/webp">
+          <img class="portada__logo" src="assets/img/logo-big-maik.png" alt="Logo de BIG MAIK"
+               width="150" height="150" decoding="async">
+        </picture>
 
-    <p class="portada__etiqueta">Pedidos por WhatsApp</p>
-    <h2>El Verdadero Sabor de la <span>Parrilla</span></h2>
+        <div class="portada__lema">
+          <p class="portada__etiqueta">Pedidos por WhatsApp</p>
+          <h2>El Verdadero Sabor de la <span>Parrilla</span></h2>
+        </div>
+      </div>
 
-    <p class="portada__dir">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
-      <span data-config="direccion">Carrera 73 #20F-38, Zona Rosa, París, Bello</span>
-    </p>
+      <p class="portada__dir">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+        <span data-config="direccion">Carrera 73 #20F-38, Zona Rosa, París, Bello</span>
+      </p>
 
-    <div class="buscador">
-      <label for="buscar" class="sr-only">Buscar en el menú</label>
-      <span class="buscador__campo">
-        <svg class="buscador__lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-        <input id="buscar" type="search" placeholder="Buscar en el menú…" autocomplete="off">
-      </span>
+      <div class="portada__acciones">
+        <div class="buscador">
+          <label for="buscar" class="sr-only">Buscar en el menú</label>
+          <span class="buscador__campo">
+            <svg class="buscador__lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+            <input id="buscar" type="search" placeholder="Buscar en el menú…" autocomplete="off">
+          </span>
+        </div>
+
+        <!-- BIG-009: llamada a la acción visible. Sin JavaScript también salta
+             a las categorías, porque es un enlace de verdad. -->
+        <a class="portada__cta" href="#filtros-envoltura">
+          Ver menú
+          <span class="portada__cta-flecha" aria-hidden="true">↓</span>
+        </a>
+      </div>
     </div>
   </section>
 
