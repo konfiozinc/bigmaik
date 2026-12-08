@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="robots" content="noindex,nofollow">
+  <title>BIG MAIK · Panel</title>
+  <link rel="icon" href="../assets/img/logo-big-maik.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <div class="panel-app">
+
+    <aside class="lateral" id="lateral" aria-label="Menú del panel">
+      <div class="lateral__marca">
+        <picture>
+          <source srcset="../assets/img/logo-big-maik.webp" type="image/webp">
+          <img class="lateral__logo" src="../assets/img/logo-big-maik.png" alt="BIG MAIK" width="40" height="40" decoding="async">
+        </picture>
+        <div><strong>BIG MAIK</strong><span>Admin</span></div>
+      </div>
+
+      <ul class="menu-lateral">
+        <li><button type="button" data-ir="dashboard" aria-current="page">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h6V3H3v9Zm0 9h6v-6H3v6Zm9 0h9v-9h-9v9Zm0-18v6h9V3h-9Z"/></svg>
+          Dashboard</button></li>
+        <li><button type="button" data-ir="productos">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4V5Zm0 6h16v2H4v-2Zm0 6h10v2H4v-2Z"/></svg>
+          Productos</button></li>
+        <li><button type="button" data-ir="categorias">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8v8H3V4Zm10 0h8v8h-8V4ZM3 14h8v6H3v-6Zm10 0h8v6h-8v-6Z"/></svg>
+          Categorías</button></li>
+        <li><button type="button" data-ir="pedidos">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20H6V2Zm2 4v2h8V6H8Zm0 4v2h8v-2H8Zm0 4v2h5v-2H8Z"/></svg>
+          Pedidos</button></li>
+        <li><button type="button" data-ir="fotografias">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4V5Zm2 2v10h12V7H6Zm2 2h8v2H8V9Z"/></svg>
+          Fotografías</button></li>
+        <li><button type="button" data-ir="promociones">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.9H21l-5.4 4 2 6.6L12 15.4 6.4 19.5l2-6.6L3 8.9h6.6L12 2Z"/></svg>
+          Promociones</button></li>
+        <li><button type="button" data-ir="horarios">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.6l4 2.4-.8 1.3L11 13V7h2Z"/></svg>
+          Horarios</button></li>
+        <li><button type="button" data-ir="domicilios">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3V6Zm13 3h3l2 3v3h-5V9ZM6.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm11 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+          Domicilios</button></li>
+        <li><button type="button" data-ir="resenas">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.8 6.6 19.7l1.2-6.1L3.3 9.4l6.1-.8L12 3Z"/></svg>
+          Reseñas</button></li>
+        <li><button type="button" data-ir="apariencia">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.7 0 2-1 1.4-2-.6-1 0-2 1.2-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10Zm-4 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>
+          Apariencia</button></li>
+        <li><button type="button" data-ir="configuracion">
+          <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 4-2 1 .5 2.2-1.7 1.7-2.1-.6-1 2h-2.6l-1-2-2.1.6-1.7-1.7L8 13 6 12l2-1-.5-2.2 1.7-1.7 2.1.6 1-2h2.6l1 2 2.1-.6 1.7 1.7L19 11l2 1Z"/></svg>
+          Configuración</button></li>
+      </ul>
+    </aside>
+
+    <div class="velo" id="velo"></div>
+
+    <div class="contenido">
+      <header class="barra-sup">
+        <button class="hamburguesa" id="hamburguesa" type="button" aria-label="Abrir el menú" aria-expanded="false" aria-controls="lateral">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+        <div class="barra-sup__titulo">
+          <h1 id="titulo-modulo">Dashboard</h1>
+          <p id="subtitulo-modulo">Resumen del catálogo</p>
+        </div>
+        <a class="boton boton--fantasma boton--mini" href="../index.html" target="_blank" rel="noopener">Ver menú</a>
+        <button class="boton boton--mini" id="salir" type="button">Salir</button>
+      </header>
+
+      <div class="zona">
+
+        <!-- DASHBOARD -->
+        <section class="modulo" id="modulo-dashboard" data-modulo="dashboard">
+          <div class="metricas">
+            <article class="metrica"><p class="metrica__etiqueta">Productos</p><p class="metrica__valor" id="metrica-total">0</p></article>
+            <article class="metrica metrica--ok"><p class="metrica__etiqueta">Publicados</p><p class="metrica__valor" id="metrica-publicados">0</p></article>
+            <article class="metrica metrica--borrador"><p class="metrica__etiqueta">Borradores</p><p class="metrica__valor" id="metrica-borradores">0</p></article>
+            <article class="metrica"><p class="metrica__etiqueta">Promociones activas</p><p class="metrica__valor" id="metrica-promos">0</p></article>
+            <article class="metrica"><p class="metrica__etiqueta">Reseñas pendientes</p><p class="metrica__valor" id="metrica-resenas">0</p></article>
+            <article class="metrica"><p class="metrica__etiqueta">Fotografías</p><p class="metrica__valor" id="metrica-fotos">0</p></article>
+          </div>
+
+          <div class="modulo__cabecera"><h2>Categorías del menú</h2><span class="cuenta" id="cuenta-categorias-dash"></span></div>
+          <div class="tabla-envoltura">
+            <table>
+              <caption>Distribución actual de productos por categoría</caption>
+              <thead><tr><th>Categoría</th><th>Productos</th><th>Publicados</th></tr></thead>
+              <tbody id="cuerpo-dash-categorias"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section class="modulo" id="modulo-productos" data-modulo="productos" hidden>
+          <div class="modulo__cabecera">
+            <h2>Productos</h2>
+            <span class="cuenta" id="cuenta-productos"></span>
+            <button class="boton boton--principal" id="nuevo-producto" type="button">+ Nuevo producto</button>
+          </div>
+
+          <div class="filtro-barra">
+            <input type="search" id="buscar-admin" placeholder="Buscar por nombre…" autocomplete="off">
+            <select id="filtro-categoria"><option value="">Todas las categorías</option></select>
+            <select id="filtro-estado">
+              <option value="">Todos los estados</option>
+              <option value="publicado">Publicados</option>
+              <option value="borrador">Borradores</option>
+              <option value="oculto">Ocultos</option>
+            </select>
+          </div>
+
+          <div class="tabla-envoltura">
+            <table>
+              <caption>Todos los productos, incluidos los borradores</caption>
+              <thead>
+                <tr><th>Orden</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Precio anterior</th><th>Estado</th><th>Acciones</th></tr>
+              </thead>
+              <tbody id="cuerpo-productos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CATEGORÍAS -->
+        <section class="modulo" id="modulo-categorias" data-modulo="categorias" hidden>
+          <div class="modulo__cabecera">
+            <h2>Categorías</h2>
+            <span class="cuenta" id="cuenta-categorias"></span>
+            <button class="boton boton--principal" id="nueva-categoria" type="button">+ Nueva categoría</button>
+          </div>
+          <div class="tabla-envoltura">
+            <table>
+              <caption>El orden se usa para listar las categorías en el menú</caption>
+              <thead><tr><th>Nombre</th><th>Orden</th><th>Productos</th><th>Acciones</th></tr></thead>
+              <tbody id="cuerpo-categorias"></tbody>
+            </table>
+          </div>
+          <div class="modulo__cabecera" style="margin-top:16px">
+            <button class="boton boton--principal" id="guardar-categorias" type="button">Guardar cambios</button>
+            <span class="cuenta" id="estado-categorias"></span>
+          </div>
+        </section>
+
+        <!-- PEDIDOS -->
+        <section class="modulo" id="modulo-pedidos" data-modulo="pedidos" hidden>
+          <div class="modulo__cabecera"><h2>Pedidos</h2><span class="cuenta" id="cuenta-pedidos"></span></div>
+
+          <p class="leyenda">
+            Estados del pedido:
+            <span class="pastilla pastilla--pendiente">Pendiente</span>
+            <span class="pastilla pastilla--confirmado">Confirmado</span>
+            <span class="pastilla pastilla--preparacion">En preparación</span>
+            <span class="pastilla pastilla--entregado">Entregado</span>
+            <span class="pastilla pastilla--cancelado">Cancelado</span>
+          </p>
+
+          <div class="tabla-envoltura">
+            <table>
+              <caption>Los pedidos llegarán por WhatsApp y se registrarán aquí (BIG-005)</caption>
+              <thead><tr><th>Fecha</th><th>Cliente</th><th>Modalidad</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="cuerpo-pedidos"></tbody>
+            </table>
+          </div>
+          <div class="vacio" id="vacio-pedidos">
+            <strong>No hay pedidos registrados aún</strong>
+            Esta tabla se llenará cuando el panel esté conectado a Firebase (BIG-005).
+          </div>
+        </section>
+
+        <!-- FOTOGRAFÍAS -->
+        <section class="modulo" id="modulo-fotografias" data-modulo="fotografias" hidden>
+          <div class="modulo__cabecera">
+            <h2>Fotografías</h2>
+            <span class="cuenta" id="cuenta-fotos"></span>
+          </div>
+
+          <p class="nota">
+            La <strong>vista previa es local</strong> (objectURL): no se guarda el archivo.
+            La subida real a Storage se conecta en <strong>BIG-005</strong>.
+          </p>
+
+          <form id="form-foto" class="tarjeta-panel">
+            <div class="campo">
+              <label for="foto-archivo">Archivo de imagen</label>
+              <input id="foto-archivo" type="file" accept="image/*">
+            </div>
+            <div class="campo">
+              <label for="foto-producto">Producto (opcional)</label>
+              <select id="foto-producto"><option value="">Sin asignar</option></select>
+            </div>
+            <div class="modulo__cabecera" style="margin:0">
+              <button class="boton boton--principal" type="submit">Añadir fotografía</button>
+            </div>
+          </form>
+
+          <div class="galeria" id="galeria-fotos"></div>
+          <div class="vacio" id="vacio-fotos">
+            <strong>Todavía no hay fotografías</strong>
+            Selecciona una imagen para ver la vista previa y guardarla en la lista.
+          </div>
+        </section>
+
+        <!-- PROMOCIONES -->
+        <section class="modulo" id="modulo-promociones" data-modulo="promociones" hidden>
+          <div class="modulo__cabecera"><h2>Promociones</h2><span class="cuenta" id="cuenta-promos"></span></div>
+
+          <form id="form-promo" class="tarjeta-panel">
+            <input type="hidden" id="promo-id">
+            <div class="dos-columnas">
+              <div class="campo">
+                <label for="promo-nombre">Nombre de la promoción</label>
+                <input id="promo-nombre" type="text" maxlength="60" placeholder="Ej. Martes de parrilla" required>
+              </div>
+              <div class="campo">
+                <label for="promo-tipo">Tipo de descuento</label>
+                <select id="promo-tipo">
+                  <option value="porcentaje">Porcentaje (%)</option>
+                  <option value="fijo">Valor fijo (COP)</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="promo-valor">Valor</label>
+                <input id="promo-valor" type="number" min="1" step="1" required>
+              </div>
+              <div class="campo">
+                <label for="promo-minimo">Compra mínima (COP)</label>
+                <input id="promo-minimo" type="number" min="0" step="100" value="0">
+              </div>
+              <div class="campo">
+                <label for="promo-desde">Vigente desde</label>
+                <input id="promo-desde" type="date">
+              </div>
+              <div class="campo">
+                <label for="promo-hasta">Vigente hasta</label>
+                <input id="promo-hasta" type="date">
+              </div>
+            </div>
+
+            <div class="check">
+              <input id="promo-activa" type="checkbox">
+              <label for="promo-activa">Promoción activa</label>
+            </div>
+
+            <p class="error" id="promo-error" role="alert"></p>
+
+            <div class="modulo__cabecera" style="margin:8px 0 0">
+              <button class="boton boton--principal" type="submit" id="promo-guardar">Guardar promoción</button>
+              <button class="boton boton--fantasma" type="button" id="promo-cancelar" hidden>Cancelar edición</button>
+            </div>
+          </form>
+
+          <div class="tabla-envoltura" style="margin-top:14px">
+            <table>
+              <caption>Promociones creadas</caption>
+              <thead><tr><th>Nombre</th><th>Descuento</th><th>Compra mínima</th><th>Vigencia</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="cuerpo-promos"></tbody>
+            </table>
+          </div>
+          <div class="vacio" id="vacio-promos"><strong>Sin promociones todavía</strong>Crea la primera con el formulario de arriba.</div>
+        </section>
+
+        <!-- HORARIOS -->
+        <section class="modulo" id="modulo-horarios" data-modulo="horarios" hidden>
+          <div class="modulo__cabecera"><h2>Horarios</h2><span class="cuenta" id="cuenta-horarios"></span></div>
+
+          <p class="nota">
+            Una jornada <strong>nocturna</strong> es aquella en la que la hora de cierre es anterior a la de apertura
+            (por ejemplo 18:00 a 02:00). Se marca automáticamente.
+          </p>
+
+          <div class="tabla-envoltura">
+            <table>
+              <caption>Horario por día</caption>
+              <thead><tr><th>Día</th><th>Apertura</th><th>Cierre</th><th>Jornada</th><th>Cerrado</th></tr></thead>
+              <tbody id="cuerpo-horarios"></tbody>
+            </table>
+          </div>
+
+          <div class="tarjeta-panel" style="margin-top:14px">
+            <div class="check">
+              <input id="horario-cierre-temporal" type="checkbox">
+              <label for="horario-cierre-temporal">Cierre temporal (el local no acepta pedidos)</label>
+            </div>
+            <div class="modulo__cabecera" style="margin:10px 0 0">
+              <button class="boton boton--principal" id="guardar-horarios" type="button">Guardar horarios</button>
+              <span class="cuenta" id="estado-horarios"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOMICILIOS -->
+        <section class="modulo" id="modulo-domicilios" data-modulo="domicilios" hidden>
+          <div class="modulo__cabecera"><h2>Domicilios</h2><span class="cuenta" id="cuenta-domicilios"></span></div>
+
+          <form id="form-domicilios" class="tarjeta-panel">
+            <div class="check">
+              <input id="domicilio-permite" type="checkbox">
+              <label for="domicilio-permite">Se permite domicilio</label>
+            </div>
+            <div class="check">
+              <input id="domicilio-recogida" type="checkbox">
+              <label for="domicilio-recogida">Se permite recogida en el local</label>
+            </div>
+
+            <div class="dos-columnas" style="margin-top:12px">
+              <div class="campo">
+                <label for="domicilio-tarifa">Tarifa de envío (COP)</label>
+                <input id="domicilio-tarifa" type="number" min="0" step="100" placeholder="1500">
+              </div>
+              <div class="campo">
+                <label for="domicilio-minimo">Pedido mínimo (COP)</label>
+                <input id="domicilio-minimo" type="number" min="0" step="100" value="0">
+              </div>
+            </div>
+
+            <div class="check">
+              <input id="domicilio-pendiente" type="checkbox">
+              <label for="domicilio-pendiente">Tarifa pendiente por confirmar con el cliente</label>
+            </div>
+
+            <p class="error" id="domicilio-error" role="alert"></p>
+
+            <div class="modulo__cabecera" style="margin:8px 0 0">
+              <button class="boton boton--principal" type="submit">Guardar domicilios</button>
+              <span class="cuenta" id="estado-domicilios"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- RESEÑAS -->
+        <section class="modulo" id="modulo-resenas" data-modulo="resenas" hidden>
+          <div class="modulo__cabecera"><h2>Reseñas</h2><span class="cuenta" id="cuenta-resenas"></span></div>
+          <p class="nota">Lista de espera de reseñas de clientes. Aprobar publica la reseña; ocultar la retira. No se inventan reseñas.</p>
+
+          <div class="tabla-envoltura">
+            <table>
+              <caption>Moderación de reseñas</caption>
+              <thead><tr><th>Cliente</th><th>Reseña</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="cuerpo-resenas"></tbody>
+            </table>
+          </div>
+          <div class="vacio" id="vacio-resenas">
+            <strong>No hay reseñas por moderar</strong>
+            Cuando un cliente deje una reseña aparecerá aquí para aprobarla u ocultarla.
+          </div>
+        </section>
+
+        <!-- APARIENCIA -->
+        <section class="modulo" id="modulo-apariencia" data-modulo="apariencia" hidden>
+          <div class="modulo__cabecera"><h2>Apariencia</h2><span class="cuenta" id="cuenta-apariencia"></span></div>
+
+          <form id="form-apariencia" class="tarjeta-panel">
+            <div class="campo">
+              <label for="apariencia-eslogan">Eslogan</label>
+              <input id="apariencia-eslogan" type="text" maxlength="80" placeholder="El Verdadero Sabor de la Parrilla">
+            </div>
+
+            <div class="campo">
+              <label for="apariencia-logo">Logo (simulado: vista previa local)</label>
+              <input id="apariencia-logo" type="file" accept="image/*">
+            </div>
+            <div class="vista-logo">
+              <img id="apariencia-logo-preview" src="../assets/img/logo-big-maik.webp" alt="Vista previa del logo" width="96" height="96">
+              <button class="boton boton--mini boton--fantasma" type="button" id="apariencia-logo-quitar">Quitar logo nuevo</button>
+            </div>
+
+            <div class="dos-columnas" style="margin-top:12px">
+              <div class="campo">
+                <label for="apariencia-primario">Color primario</label>
+                <input id="apariencia-primario" type="color" value="#D71920">
+              </div>
+              <div class="campo">
+                <label for="apariencia-secundario">Color secundario</label>
+                <input id="apariencia-secundario" type="color" value="#F97316">
+              </div>
+            </div>
+
+            <p class="error" id="apariencia-error" role="alert"></p>
+
+            <div class="modulo__cabecera" style="margin:8px 0 0">
+              <button class="boton boton--principal" type="submit">Guardar apariencia</button>
+              <span class="cuenta" id="estado-apariencia"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- CONFIGURACIÓN -->
+        <section class="modulo" id="modulo-configuracion" data-modulo="configuracion" hidden>
+          <div class="modulo__cabecera"><h2>Configuración</h2><span class="cuenta" id="cuenta-config"></span></div>
+
+          <form id="form-config" class="tarjeta-panel">
+            <div class="campo">
+              <label for="config-nombre">Nombre del negocio</label>
+              <input id="config-nombre" type="text" maxlength="60">
+            </div>
+            <div class="campo">
+              <label for="config-whatsapp">WhatsApp (solo números, con indicativo)</label>
+              <input id="config-whatsapp" type="text" maxlength="20" inputmode="numeric">
+            </div>
+            <div class="campo">
+              <label for="config-direccion">Dirección</label>
+              <input id="config-direccion" type="text" maxlength="120">
+            </div>
+            <div class="modulo__cabecera" style="margin:6px 0 0">
+              <button class="boton boton--principal" type="submit">Guardar configuración</button>
+              <button class="boton" type="button" id="exportar-catalogo">Exportar catálogo (JSON)</button>
+              <button class="boton boton--rojo" type="button" id="restaurar-catalogo">Restaurar catálogo original</button>
+            </div>
+            <p class="nota">Los cambios se guardan en este equipo (localStorage). En BIG-005 pasarán a Firebase.</p>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de producto -->
+  <div class="modal" id="modal-producto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal__caja">
+      <div class="modal__cabecera">
+        <h2 id="modal-titulo">Nuevo producto</h2>
+        <button class="boton boton--mini" id="cerrar-modal" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal__cuerpo">
+        <form id="form-producto" novalidate>
+          <input type="hidden" id="producto-id">
+
+          <div class="campo">
+            <label for="producto-nombre">Nombre</label>
+            <input id="producto-nombre" type="text" maxlength="80" required>
+          </div>
+
+          <div class="dos-columnas">
+            <div class="campo">
+              <label for="producto-categoria">Categoría</label>
+              <select id="producto-categoria" required></select>
+            </div>
+            <div class="campo">
+              <label for="producto-precio">Precio (COP)</label>
+              <input id="producto-precio" type="number" min="0" step="100" required>
+            </div>
+            <div class="campo">
+              <label for="producto-precio-anterior">Precio anterior (opcional)</label>
+              <input id="producto-precio-anterior" type="number" min="0" step="100">
+            </div>
+            <div class="campo">
+              <label for="producto-orden">Orden en el menú</label>
+              <input id="producto-orden" type="number" min="1" step="1">
+            </div>
+            <div class="campo">
+              <label for="producto-imagen">URL de imagen</label>
+              <input id="producto-imagen" type="text" placeholder="assets/img/producto.jpg">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="producto-descripcion">Descripción</label>
+            <textarea id="producto-descripcion" maxlength="240"></textarea>
+          </div>
+
+          <div class="check">
+            <input id="producto-publicar" type="checkbox">
+            <label for="producto-publicar">Publicar en menú</label>
+          </div>
+          <div class="check" style="margin-top:8px">
+            <input id="producto-destacado" type="checkbox">
+            <label for="producto-destacado">Destacado (para la portada)</label>
+          </div>
+
+          <p class="error" id="producto-error" role="alert"></p>
+
+          <div class="modal__pie">
+            <button class="boton boton--fantasma" type="button" id="cancelar-modal">Cancelar</button>
+            <button class="boton boton--principal" type="submit">Guardar producto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de doble confirmación para restaurar -->
+  <div class="modal" id="modal-restaurar" role="dialog" aria-modal="true" aria-labelledby="restaurar-titulo" hidden>
+    <div class="modal__caja" style="max-width:460px">
+      <div class="modal__cabecera">
+        <h2 id="restaurar-titulo">Restaurar catálogo</h2>
+        <button class="boton boton--mini" id="cerrar-restaurar" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal__cuerpo">
+        <p class="aviso-domicilio" style="margin:0 0 12px">
+          Se borrarán <strong>todos los cambios locales</strong> (productos, categorías, promociones, horarios,
+          domicilios, reseñas y apariencia) y se volverá a los 31 productos originales. Esta acción no se puede deshacer.
+        </p>
+        <div class="campo">
+          <label for="restaurar-palabra">Escribe <strong>RESTAURAR</strong> para confirmar</label>
+          <input id="restaurar-palabra" type="text" autocomplete="off" placeholder="RESTAURAR">
+        </div>
+        <p class="error" id="restaurar-error" role="alert"></p>
+        <div class="modal__pie">
+          <button class="boton boton--fantasma" type="button" id="cancelar-restaurar">Cancelar</button>
+          <button class="boton boton--rojo" type="button" id="confirmar-restaurar">Sí, restaurar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="aviso-panel" id="aviso-panel" role="status" aria-live="polite"></p>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* ══════════════════════════════════════════════════════════════════════
+   BIG MAIK · protección del repositorio
+   ══════════════════════════════════════════════════════════════════════ */
+
+# Credenciales de servicio: NUNCA en el repositorio (son un secreto real).
+# La de Big Maik vive fuera del repo, en KONFIO_ZINC_ARCHIVO_INTERNO.
+*service-account*.json
+*serviceAccount*.json
+bigmaik-service-account.json
+*-adminsdk-*.json
+
+# Variables de entorno y configuración local de Firebase
+.env
+.env.*
+!.env.example
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+.runtimeconfig.json
+
+# Dependencias y artefactos
+node_modules/
+*.log
+*.bak
+*.tmp
+.tmp/

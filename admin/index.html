@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="robots" content="noindex,nofollow">
+  <title>BIG MAIK · Acceso al panel</title>
+  <link rel="icon" href="../assets/img/logo-big-maik.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <main class="acceso">
+    <section class="acceso__caja">
+      <picture>
+        <source srcset="../assets/img/logo-big-maik.webp" type="image/webp">
+        <img class="acceso__logo" src="../assets/img/logo-big-maik.png" alt="BIG MAIK" width="84" height="84" decoding="async">
+      </picture>
+      <h1>BIG MAIK</h1>
+      <p class="sub">Panel de administración</p>
+
+      <form id="form-acceso" novalidate>
+        <div class="campo">
+          <label for="acceso-email">Correo</label>
+          <input id="acceso-email" name="email" type="email" autocomplete="username" placeholder="tucorreo@ejemplo.com">
+        </div>
+        <div class="campo">
+          <label for="acceso-clave">Contraseña</label>
+          <input id="acceso-clave" name="clave" type="password" autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <p class="error" id="acceso-error" role="alert"></p>
+        <button class="boton boton--principal boton--ancho" type="submit">Entrar</button>
+      </form>
+
+      <p class="nota">
+        Acceso <strong>simulado</strong> de BIG-004: entra cualquier correo y cualquier contraseña.
+        La autenticación real de Firebase llega en BIG-005.
+      </p>
+      <p class="nota" style="border-style:solid">
+        Los cambios del panel se guardan <strong>solo en este equipo</strong> (localStorage).
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

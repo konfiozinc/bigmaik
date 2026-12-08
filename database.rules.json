@@ -1,0 +1,36 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "bigmaik": {
+      ".read": false,
+      ".write": false,
+
+      "publico": {
+        ".read": false,
+        ".write": false,
+        "productos": { ".read": true, ".write": "auth != null && auth.token.admin === true" },
+        "categorias": { ".read": true, ".write": "auth != null && auth.token.admin === true" },
+        "configuracion": { ".read": true, ".write": "auth != null && auth.token.admin === true" },
+        "horarios": { ".read": true, ".write": "auth != null && auth.token.admin === true" }
+      },
+
+      "privado": {
+        ".read": "auth != null && auth.token.admin === true",
+        ".write": "auth != null && auth.token.admin === true"
+      },
+
+      "pedidos": {
+        ".read": "auth != null && auth.token.admin === true",
+        ".write": "auth != null && auth.token.admin === true"
+      },
+
+      "usuarios": {
+        ".read": "auth != null && auth.token.admin === true",
+        ".write": "auth != null && auth.token.admin === true"
+      },
+
+      "$otro": { ".read": false, ".write": false }
+    }
+  }
+}

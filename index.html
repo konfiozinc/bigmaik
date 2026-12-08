@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Menú digital de BIG MAIK: hamburguesas, mandinetas, parrilla y bebidas. Pide por WhatsApp.">
+  <title>BIG MAIK · Menú</title>
+  <link rel="icon" href="assets/img/logo-big-maik.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <picture>
+      <source id="logo-fuente" type="image/webp">
+      <img id="logo" class="cabecera__logo" src="assets/img/logo-big-maik.png" alt="BIG MAIK"
+           width="48" height="48" decoding="async">
+    </picture>
+    <div class="cabecera__texto">
+      <h1 data-config="nombre">BIG MAIK</h1>
+      <p>Parrilla &amp; hamburguesas</p>
+    </div>
+    <a class="boton-wa" data-wa href="#" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.9-5.2c-.5-.9-.8-1.7-.8-2.4 0-.7.4-1.3.8-1.6.2-.2.4-.2.6-.2h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.1-.3.3-.1.6.4.7 1 1.4 1.7 1.9.5.3.8.5 1 .5.2 0 .4-.1.5-.2l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .2 0 .5-.1.7Z"/></svg>
+      <span class="cabecera__wa-texto">Pedir</span>
+    </a>
+  </header>
+
+  <section class="portada">
+    <div class="portada__brasa" aria-hidden="true"></div>
+
+    <picture>
+      <source srcset="assets/img/logo-big-maik.webp" type="image/webp">
+      <img class="portada__logo" src="assets/img/logo-big-maik.png" alt="Logo de BIG MAIK"
+           width="150" height="150" decoding="async">
+    </picture>
+
+    <p class="portada__etiqueta">Pedidos por WhatsApp</p>
+    <h2>El Verdadero Sabor de la <span>Parrilla</span></h2>
+
+    <p class="portada__dir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+      <span data-config="direccion">Carrera 73 #20F-38, Zona Rosa, París, Bello</span>
+    </p>
+
+    <div class="buscador">
+      <label for="buscar" class="sr-only">Buscar en el menú</label>
+      <span class="buscador__campo">
+        <svg class="buscador__lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+        <input id="buscar" type="search" placeholder="Buscar en el menú…" autocomplete="off">
+      </span>
+    </div>
+  </section>
+
+  <div class="filtros-envoltura" id="filtros-envoltura">
+    <nav class="filtros" id="filtros" aria-label="Categorías" hidden></nav>
+  </div>
+
+  <p class="contador" id="contador" role="status" aria-live="polite"></p>
+
+  <main class="catalogo">
+    <div class="catalogo__vacio" id="vacio" hidden>
+      <strong>Catálogo pendiente</strong>
+      <span data-motivo></span>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+  </main>
+
+  <p class="aviso aviso--flotante" id="aviso" role="status" aria-live="polite"></p>
+
+  <button class="carrito-fab" id="carrito-fab" type="button" hidden
+          aria-controls="panel" aria-expanded="false">
+    <span class="carrito-fab__texto">Ver pedido</span>
+    <span class="carrito-fab__cuenta" id="cuenta">0</span>
+  </button>
+
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-titulo" hidden>
+    <div class="panel__caja">
+      <div class="panel__cabecera">
+        <h2 id="panel-titulo">Tu pedido</h2>
+        <button class="panel__cerrar" id="panel-cerrar" type="button" aria-label="Cerrar el pedido">✕</button>
+      </div>
+
+      <div class="panel__cuerpo">
+        <section class="cliente" aria-labelledby="cliente-titulo">
+          <h3 id="cliente-titulo">Tus datos</h3>
+
+          <div>
+            <label for="cliente-nombre">Nombre</label>
+            <input id="cliente-nombre" type="text" autocomplete="name" maxlength="60"
+                   placeholder="¿Cómo te llamas?" data-cliente="nombre">
+          </div>
+
+          <fieldset class="modalidad">
+            <legend>Modalidad</legend>
+            <label><input type="radio" name="modalidad" value="domicilio" data-cliente="modalidad"> Domicilio</label>
+            <label><input type="radio" name="modalidad" value="recoger" data-cliente="modalidad"> Recoger en el local</label>
+          </fieldset>
+
+          <div id="campo-direccion" hidden>
+            <label for="cliente-direccion">Dirección de entrega</label>
+            <input id="cliente-direccion" type="text" autocomplete="street-address" maxlength="120"
+                   placeholder="Calle, número, barrio" data-cliente="direccion">
+          </div>
+
+          <p class="aviso-domicilio" id="aviso-domicilio" hidden>
+            Costo de domicilio pendiente de confirmación: te lo decimos por WhatsApp.
+          </p>
+        </section>
+
+        <ul class="panel__lista" id="lineas"></ul>
+      </div>
+
+      <div class="panel__pie">
+        <p class="totales"><span>Subtotal</span><span id="subtotal">—</span></p>
+        <p class="totales totales--total"><span>Total</span><span id="total">—</span></p>
+        <button class="boton-pedir" id="boton-pedir" type="button" disabled>Pedir por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <p class="pie__marca" data-config="nombre">BIG MAIK</p>
+    <p class="pie__nota">Parrilla, hamburguesas y mandinetas hechas al momento. Pide por WhatsApp y te confirmamos.</p>
+
+    <div class="pie__contacto">
+      <a class="pie__enlace" data-wa href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.9-5.2c-.5-.9-.8-1.7-.8-2.4 0-.7.4-1.3.8-1.6.2-.2.4-.2.6-.2h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.1-.3.3-.1.6.4.7 1 1.4 1.7 1.9.5.3.8.5 1 .5.2 0 .4-.1.5-.2l.6-.7c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .2 0 .5-.1.7Z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <a class="pie__enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+73+%2320F-38%2C+Zona+Rosa%2C+Par%C3%ADs%2C+Bello"
+         target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+        <span data-config="direccion">Carrera 73 #20F-38, Zona Rosa, París, Bello</span>
+      </a>
+    </div>
+
+    <p class="pie__credito">Desarrollado por <strong>Konfío Zinc</strong></p>
+  </footer>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
