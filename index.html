@@ -19,6 +19,33 @@
   <meta property="og:url" content="https://konfiozinc.github.io/bigmaik/">
   <link rel="canonical" href="https://konfiozinc.github.io/bigmaik/">
 
+  <!-- BIG-011 · datos estructurados (schema.org/Restaurant).
+       Solo datos reales: dirección y WhatsApp salen de la configuración del
+       menú. Los HORARIOS no se incluyen porque el cliente no los ha
+       confirmado todavía; cuando los confirme, se añade
+       openingHoursSpecification con esos mismos valores. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "BIG MAIK",
+    "url": "https://konfiozinc.github.io/bigmaik/",
+    "image": "https://konfiozinc.github.io/bigmaik/assets/img/og-big-maik.jpg",
+    "telephone": "+573022382875",
+    "servesCuisine": "Parrilla, hamburguesas, mandinetas, arepas y bebidas",
+    "hasMenu": {
+      "@type": "Menu",
+      "url": "https://konfiozinc.github.io/bigmaik/"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carrera 73 #20F-38, Zona Rosa, París",
+      "addressLocality": "Bello",
+      "addressCountry": "CO"
+    }
+  }
+  </script>
+
   <!-- Favicons: SVG + PNG 32/64 + apple-touch (logo oficial, sin redibujar) -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -168,7 +195,7 @@
   <p class="aviso aviso--flotante" id="aviso" role="status" aria-live="polite"></p>
 
   <button class="carrito-fab" id="carrito-fab" type="button" hidden
-          aria-controls="panel" aria-expanded="false">
+          aria-controls="panel" aria-expanded="false" aria-label="Ver pedido: 0 productos">
     <span class="carrito-fab__texto">Ver pedido</span>
     <span class="carrito-fab__cuenta" id="cuenta">0</span>
   </button>

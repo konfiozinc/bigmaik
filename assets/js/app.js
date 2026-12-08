@@ -119,7 +119,7 @@ function visibles() {
 
 function tarjeta(p) {
   const art = document.createElement('article');
-  art.className = 'tarjeta';
+  art.className = 'tarjeta reveal';
   art.dataset.id = p.id || '';
   art.dataset.categoria = p.categoria || '';
 
@@ -230,7 +230,52 @@ function pintarRejilla() {
     return;
   }
 
-  lista.forEach(prod => cont.appendChild(tarjeta(prod)));
+  const tarjetas = lista.map(prod => cont.appendChild(tarjeta(prod)));
+  revelar(tarjetas);
+}
+
+/* ── KZ Reveal (BIG-011) ──────────────────────────────────────────────────
+   Aparición progresiva de las tarjetas al entrar en pantalla. Reglas:
+   · Con «reducir movimiento» o sin IntersectionObserver: todo visible, sin
+     animación (nunca se oculta contenido a quien no puede animarlo).
+   · Las tarjetas las crea este mismo módulo, así que sin JavaScript no hay
+     ninguna tarjeta oculta: el respaldo <noscript> se ve siempre.
+   · Al filtrar o buscar se crean tarjetas nuevas: el observador las vuelve a
+     enganchar y las que ya están en pantalla se muestran al instante. */
+let observadorReveal = null;
+const yaRevelados = new WeakSet();
+
+function prefiereMenosMovimiento() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function revelar(nodos) {
+  const lista = (nodos || []).filter(Boolean);
+  if (!lista.length) return;
+
+  if (prefiereMenosMovimiento() || !('IntersectionObserver' in window)) {
+    lista.forEach(n => { n.dataset.visible = 'true'; });
+    return;
+  }
+
+  if (!observadorReveal) {
+    /* rootMargin 0 y threshold 0: la tarjeta se revela en cuanto asoma por el
+       borde inferior. Con un margen negativo (patrón editorial) las tarjetas
+       que apenas entran se quedaban un momento invisibles y se veía un hueco. */
+    observadorReveal = new IntersectionObserver((entradas) => {
+      entradas.forEach(entrada => {
+        if (!entrada.isIntersecting) return;
+        entrada.target.dataset.visible = 'true';
+        observadorReveal.unobserve(entrada.target);
+      });
+    }, { rootMargin: '0px', threshold: 0 });
+  }
+
+  lista.forEach(n => {
+    if (yaRevelados.has(n)) return;
+    yaRevelados.add(n);
+    observadorReveal.observe(n);
+  });
 }
 
 /* ── Carrito en pantalla ─────────────────────────────────────────────── */
@@ -381,6 +426,13 @@ function refrescarCarrito() {
   const fab = $('#carrito-fab');
   if (fab) {
     fab.hidden = items.length === 0;
+    /* BIG-011 · nombre accesible. En móvil el texto «Ver pedido» se oculta con
+       display:none, así que el botón se quedaba sin nombre para un lector de
+       pantalla: solo anunciaba el número. */
+    const unidades = t.unidades;
+    fab.setAttribute('aria-label',
+      'Ver pedido: ' + unidades + ' producto' + (unidades === 1 ? '' : 's') +
+      (items.length ? ' en ' + items.length + ' línea' + (items.length === 1 ? '' : 's') : ''));
     /* Al cambiar el pedido el botón vuelve a la vista: nunca se queda oculto
        justo después de añadir un producto. */
     if (!fab.hidden) fab.classList.remove('oculto');
